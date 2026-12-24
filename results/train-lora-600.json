@@ -1,0 +1,39 @@
+{
+  "base": "Qwen/Qwen2.5-0.5B-Instruct",
+  "examples": 600,
+  "epochs": 4,
+  "rank": 16,
+  "lr": 0.0002,
+  "seed": 11,
+  "effective_batch": 8,
+  "trainable_parameters": 8798208,
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "peak_gpu_mb": 2656,
+  "minutes": 47.7,
+  "history": [
+    {
+      "step": 0,
+      "calibration_loss": 0.3532
+    },
+    {
+      "step": 75,
+      "train_loss": 0.0737,
+      "calibration_loss": 0.0319
+    },
+    {
+      "step": 150,
+      "train_loss": 0.0205,
+      "calibration_loss": 0.0236
+    },
+    {
+      "step": 225,
+      "train_loss": 0.0082,
+      "calibration_loss": 0.024
+    },
+    {
+      "step": 300,
+      "train_loss": 0.0043,
+      "calibration_loss": 0.0226
+    }
+  ]
+}

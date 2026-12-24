@@ -1,0 +1,8 @@
+{
+  "receipts": 400,
+  "seconds": 1298.9,
+  "receipts_per_second": 0.31,
+  "batch": 6,
+  "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+  "peak_gpu_mb": 2169
+}

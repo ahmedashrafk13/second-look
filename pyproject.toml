@@ -1,0 +1,40 @@
+[project]
+name = "secondlook"
+version = "0.1.0"
+description = "A fine-tuned 0.5B receipt parser that knows when to ask a larger model"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Ahmed Ashraf" }]
+dependencies = ["numpy>=1.26", "openai>=2", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+train = ["torch>=2.4", "transformers>=4.51", "peft>=0.14", "accelerate>=1"]
+data = ["huggingface_hub>=0.30", "pyarrow>=16"]
+plots = ["matplotlib>=3.9"]
+dev = ["hypothesis>=6", "mypy>=1.11", "pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["src/secondlook"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002"]
+
+[tool.mypy]
+strict = true
+packages = ["secondlook"]
+mypy_path = "src"
+[[tool.mypy.overrides]]
+module = ["torch.*", "transformers.*", "peft.*", "pyarrow.*", "huggingface_hub.*", "matplotlib.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
