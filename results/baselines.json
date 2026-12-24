@@ -1,0 +1,54 @@
+{
+  "Qwen2.5-0.5B, not fine-tuned": {
+    "receipts": 300,
+    "as written": {
+      "readable": 0.0,
+      "exact": 0.0,
+      "f1": 0.0
+    },
+    "format forgiven": {
+      "readable": 0.9333,
+      "exact": 0.0,
+      "f1": 0.3974
+    }
+  },
+  "Qwen2.5-0.5B, fine-tuned": {
+    "receipts": 300,
+    "as written": {
+      "readable": 0.98,
+      "exact": 0.5933,
+      "f1": 0.8472
+    },
+    "format forgiven": {
+      "readable": 0.9967,
+      "exact": 0.5967,
+      "f1": 0.8569
+    }
+  },
+  "gpt-4.1-mini, no examples": {
+    "receipts": 300,
+    "as written": {
+      "readable": 0.98,
+      "exact": 0.2067,
+      "f1": 0.8138
+    },
+    "format forgiven": {
+      "readable": 1.0,
+      "exact": 0.2067,
+      "f1": 0.8246
+    }
+  },
+  "gpt-4.1-mini, 8 examples": {
+    "receipts": 300,
+    "as written": {
+      "readable": 0.9967,
+      "exact": 0.55,
+      "f1": 0.8594
+    },
+    "format forgiven": {
+      "readable": 1.0,
+      "exact": 0.5533,
+      "f1": 0.8622
+    }
+  }
+}

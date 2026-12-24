@@ -16,10 +16,15 @@ receipt counts as exact only if every item, price and total is right.
 
 | | Exact receipts | Field F1 | API cost per 1,000 |
 |---|---:|---:|---:|
+| Qwen2.5-0.5B, as downloaded | 0% | 0.397* | none |
 | Qwen2.5-0.5B, fine-tuned here | 59.3% | 0.847 | none |
 | gpt-4.1-mini, no examples | 20.7% | 0.814 | $0.30 |
 | gpt-4.1-mini, 8 examples | 55.0% | 0.859 | $0.81 |
 | **Fine-tuned, 40% handed over** | **65.3%** | **0.900** | **$0.35** |
+
+\* With format errors forgiven. As written, none of its replies fits the requested structure, because
+it was shown no example of it. The other scores are for replies as written, and forgiving their format
+moves F1 by at most 0.011.
 
 The combination gets 10.3 more receipts in 100 right than the large model (95% interval 5.7 to 15.0)
 and 6.0 more than the small one (2.0 to 10.0). The two single models cannot be told apart on exact
@@ -71,7 +76,8 @@ Everything after the model calls runs on a laptop CPU, from the stored replies:
 ```bash
 pip install -e ".[data]"
 python -m secondlook.data                                             # fetch CORD v2, pinned
-python -m secondlook.cascade --local results/local-lora-600.jsonl     # every table above
+python -m secondlook.baselines                                        # each model alone
+python -m secondlook.cascade --local results/local-lora-600.jsonl     # the combination
 ```
 
 CI does exactly this on each push and fails if any number changes. To train and run the model again:
